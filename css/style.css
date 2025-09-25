@@ -2634,3 +2634,33 @@ body.dark-mode .speed-control input:focus {
 .dark-mode .hamburger-container .bar{
   background-color: #adadad;
 }
+
+/* Shared library */
+.gradient-button {
+  background: linear-gradient(90deg, #3563E9 0%, #54A7FF 100%);
+  color: #fff;
+  border-radius: 8px;
+  border: none;
+  font-weight: bold;
+  padding: 9px 22px;
+  cursor: pointer;
+  box-shadow: 0 3px 14px #A1C6FA44;
+  margin-right: 10px;
+  transition: background 0.2s;
+}
+.gradient-button:hover {
+  filter: brightness(0.93);
+}
+.modal-bg {
+  display: none;
+  position: fixed; left: 0; top: 0; width: 100vw; height: 100vh;
+  background: rgba(0,0,0,0.24); z-index: 9999;
+  justify-content: center; align-items: center;
+}
+.modal-content {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 3px 18px #A1C6FA27;
+  padding: 32px 36px;
+  text-align: center;
+}

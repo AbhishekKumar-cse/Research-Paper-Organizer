@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Read-only Paper Library | Research Paper Organizer</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body style="background:#e8f1fc;">
+  <header style="background:linear-gradient(90deg,#3563E9,#54A7FF);color:#fff;padding:36px 0 18px 0;text-align:center;border-radius:0 0 28px 28px;font-size:2.2rem;font-weight:800;">
+    📚 Read-only Research Library
+  </header>
+  <main id="library-container" style="max-width:900px;margin:44px auto;">
+    Loading papers...
+  </main>
+  <script>
+    const token = new URLSearchParams(window.location.search).get('token');
+    fetch('/api/share/' + token)
+      .then(res => res.json())
+      .then(data => {
+        const c = document.getElementById('library-container');
+        if (!data.papers.length) {
+          c.innerHTML = '<div>No papers shared yet.</div>';
+          return;
+        }
+        c.innerHTML = data.papers.map(paper =>
+          `<div style="background:#fff;border-radius:11px;box-shadow:0 2px 9px #A1C6FA27;padding:32px;margin-bottom:28px;border-left:5px solid #3563E9;">
+            <h2 style="color:#3563E9;margin:6px 0">${paper.title}</h2>
+            <div style="font-weight:500;color:#222">${paper.authors}</div>
+            <div style="color:#5e82c2;">${paper.year} • ${paper.journal ? paper.journal : ''}</div>
+            <div style="margin:8px 0;">${(paper.tags || []).map(tag => `<span style="background:linear-gradient(90deg,#e1eafb 0%,#bdd1f6 100%);color:#234a89;border-radius:13px;padding:2px 13px;margin-right:3px;font-size:14px">${tag}</span>`).join('')}</div>
+            <p style="color:#444;margin-top:12px">${paper.abstract || ''}</p>
+          </div>`
+        ).join('');
+      });
+  </script>
+</body>
+</html>
