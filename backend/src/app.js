@@ -1,11 +1,11 @@
 import dotenv from "dotenv";
 import { fileURLToPath } from "url";
 import { dirname, join } from "path";
+import shareRoutes from "./routes/shareRoutes.js";
 
 // Resolve dirname
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
-const shareRoutes = require('./routes/share');
 
 // Load .env (must be before anything else)
 dotenv.config({ path: join(__dirname, "../.env") });
@@ -68,7 +68,7 @@ app.use("/api/papers", researchPaperRoutes);
 app.use("/api/gemini", geminiRoutes);
 app.use("/api/user", userRoutes);
 app.use("/api/cloud", cloudRoutes);
-app.use('/api/share', shareRoutes);
+app.use("/api/share", shareRoutes);
 
 const startServer = async () => {
   await connectDB();
@@ -78,5 +78,8 @@ const startServer = async () => {
 };
 
 startServer();
+
+
+
 
 
